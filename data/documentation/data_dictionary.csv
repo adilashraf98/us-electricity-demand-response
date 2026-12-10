@@ -1,0 +1,87 @@
+variable,unit,definition
+state,US postal code,One of the 50 states.
+year,calendar year,EIA reporting year.
+actual_mw_commercial,MW,Commercial actual mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+actual_mw_industrial,MW,Industrial actual mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+actual_mw_residential,MW,Residential actual mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+actual_mw_total,MW,Total actual mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+actual_mw_transportation,MW,Transportation actual mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+energy_mwh_commercial,MWh,Commercial energy mwh. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+energy_mwh_industrial,MWh,Industrial energy mwh. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+energy_mwh_residential,MWh,Residential energy mwh. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+energy_mwh_total,MWh,Total energy mwh. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+energy_mwh_transportation,MWh,Transportation energy mwh. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+enrollment_commercial,reported enrollments,Commercial enrollment. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+enrollment_industrial,reported enrollments,Industrial enrollment. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+enrollment_residential,reported enrollments,Residential enrollment. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+enrollment_total,reported enrollments,Total enrollment. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+enrollment_transportation,reported enrollments,Transportation enrollment. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+incentives_kusd_commercial,nominal thousand dollars,Commercial incentives kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+incentives_kusd_industrial,nominal thousand dollars,Industrial incentives kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+incentives_kusd_residential,nominal thousand dollars,Residential incentives kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+incentives_kusd_total,nominal thousand dollars,Total incentives kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+incentives_kusd_transportation,nominal thousand dollars,Transportation incentives kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+other_kusd_commercial,nominal thousand dollars,Commercial other kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+other_kusd_industrial,nominal thousand dollars,Industrial other kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+other_kusd_residential,nominal thousand dollars,Residential other kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+other_kusd_total,nominal thousand dollars,Total other kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+other_kusd_transportation,nominal thousand dollars,Transportation other kusd. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+potential_mw_commercial,MW,Commercial potential mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+potential_mw_industrial,MW,Industrial potential mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+potential_mw_residential,MW,Residential potential mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+potential_mw_total,MW,Total potential mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+potential_mw_transportation,MW,Transportation potential mw. Sum of numeric demand-response records. Numeric zero retained; all blank yields missing.
+dr_rows,rows,Number of demand-response source rows; blank for no filing.
+actual_mw_total_observed_rows,rows,Demand response rows with numeric actual_mw total.
+energy_mwh_total_observed_rows,rows,Demand response rows with numeric energy_mwh total.
+enrollment_total_observed_rows,rows,Demand response rows with numeric enrollment total.
+incentives_kusd_total_observed_rows,rows,Demand response rows with numeric incentives_kusd total.
+other_kusd_total_observed_rows,rows,Demand response rows with numeric other_kusd total.
+potential_mw_total_observed_rows,rows,Demand response rows with numeric potential_mw total.
+dr_positive_potential_missing_actual_rows,rows,Demand response rows with positive total potential and blank total actual savings.
+paired_actual_mw,MW,Actual savings summed over rows with a reported actual value and positive potential.
+paired_potential_mw,MW,Positive potential savings summed over rows with a reported actual value.
+accounts_commercial,reported accounts,Commercial accounts. Bundled and delivery account counts. Energy-only accounts excluded to avoid overlap.
+accounts_industrial,reported accounts,Industrial accounts. Bundled and delivery account counts. Energy-only accounts excluded to avoid overlap.
+accounts_residential,reported accounts,Residential accounts. Bundled and delivery account counts. Energy-only accounts excluded to avoid overlap.
+accounts_total,reported accounts,Total accounts. Bundled and delivery account counts. Energy-only accounts excluded to avoid overlap.
+accounts_transportation,reported accounts,Transportation accounts. Bundled and delivery account counts. Energy-only accounts excluded to avoid overlap.
+sales_mwh_commercial,MWh,Commercial sales mwh. Bundled and energy-only volumes. Delivery volumes excluded to avoid overlap.
+sales_mwh_industrial,MWh,Industrial sales mwh. Bundled and energy-only volumes. Delivery volumes excluded to avoid overlap.
+sales_mwh_residential,MWh,Residential sales mwh. Bundled and energy-only volumes. Delivery volumes excluded to avoid overlap.
+sales_mwh_total,MWh,Total sales mwh. Bundled and energy-only volumes. Delivery volumes excluded to avoid overlap.
+sales_mwh_transportation,MWh,Transportation sales mwh. Bundled and energy-only volumes. Delivery volumes excluded to avoid overlap.
+revenue_kusd_commercial,nominal thousand dollars,"Commercial revenue kusd. Bundled, energy-only and delivery-only revenue components."
+revenue_kusd_industrial,nominal thousand dollars,"Industrial revenue kusd. Bundled, energy-only and delivery-only revenue components."
+revenue_kusd_residential,nominal thousand dollars,"Residential revenue kusd. Bundled, energy-only and delivery-only revenue components."
+revenue_kusd_total,nominal thousand dollars,"Total revenue kusd. Bundled, energy-only and delivery-only revenue components."
+revenue_kusd_transportation,nominal thousand dollars,"Transportation revenue kusd. Bundled, energy-only and delivery-only revenue components."
+sales_rows,rows,Number of sales source rows.
+accounts_all_services,reported accounts,"All service types, including overlapping competitive records; audit only."
+operational_sales_mwh,MWh,Operations schedule reported retail sales subtotal; audit only.
+reported_summer_mw,MW,Sum of reporter-level summer peaks; timing and service footprints may overlap.
+reported_winter_mw,MW,Sum of reporter-level winter peaks; timing and service footprints may overlap.
+ops_rows,rows,Number of operational source rows.
+adoption_pct_residential,enrollments per 100 accounts,Residential enrollments / positive retail accounts × 100.
+price_cents_residential,nominal cents per kWh,"Residential revenues in $1,000 / positive MWh × 100."
+sales_share_pct_residential,percent,Residential MWh / positive total MWh × 100.
+adoption_pct_commercial,enrollments per 100 accounts,Commercial enrollments / positive retail accounts × 100.
+price_cents_commercial,nominal cents per kWh,"Commercial revenues in $1,000 / positive MWh × 100."
+sales_share_pct_commercial,percent,Commercial MWh / positive total MWh × 100.
+adoption_pct_industrial,enrollments per 100 accounts,Industrial enrollments / positive retail accounts × 100.
+price_cents_industrial,nominal cents per kWh,"Industrial revenues in $1,000 / positive MWh × 100."
+sales_share_pct_industrial,percent,Industrial MWh / positive total MWh × 100.
+adoption_pct_transportation,enrollments per 100 accounts,Transportation enrollments / positive retail accounts × 100.
+price_cents_transportation,nominal cents per kWh,"Transportation revenues in $1,000 / positive MWh × 100."
+sales_share_pct_transportation,percent,Transportation MWh / positive total MWh × 100.
+adoption_pct_total,enrollments per 100 accounts,Total enrollments / positive retail accounts × 100.
+price_cents_total,nominal cents per kWh,"Total revenues in $1,000 / positive MWh × 100."
+actual_potential_pct,percent,100 × actual / positive potential. Separately observed subtotals; partial response and unmatched reporting may affect this ratio.
+paired_actual_potential_pct,percent,"100 × paired actual / paired potential, conditional on reported actual and positive potential."
+incentives_per_enrollment_usd,nominal dollars per enrollment,1000 × incentives / positive enrollment.
+incentives_per_actual_mw_usd,nominal dollars per MW,1000 × annual incentives / positive reported actual peak reduction.
+mwh_per_account,MWh per account,Annual retail sales divided by positive account count.
+potential_kw_per_account,kW per account,1000 × reported potential MW divided by positive account count.
+enrollment_growth_pct,percent,100 × (current enrollment / positive preceding year enrollment − 1).
+log_mwh_per_account,natural log,Natural log of positive MWh per retail account.
+asinh_adoption,IHS units,Inverse hyperbolic sine of enrollment per 100 retail accounts.
