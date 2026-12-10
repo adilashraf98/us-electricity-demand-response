@@ -1,0 +1,4 @@
+cohort,states,mean_adoption_pct,observed_rates,median_potential_kw_per_account
+First reached 5 after 2016,9,5.802636755,78,0.1327233349
+Never observed at 5,19,1.16160066,152,0.08536929013
+Reached 5 by 2016,22,12.43981143,198,0.2559244085

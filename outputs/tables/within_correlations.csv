@@ -1,0 +1,5 @@
+index,price_cents_total,sales_share_pct_industrial,sales_share_pct_commercial,log_mwh_per_account
+price_cents_total,1,-0.1071138887,-0.1235924277,-0.4000137875
+sales_share_pct_industrial,-0.1071138887,1,-0.7071799341,0.2536659122
+sales_share_pct_commercial,-0.1235924277,-0.7071799341,1,0.3066884414
+log_mwh_per_account,-0.4000137875,0.2536659122,0.3066884414,1

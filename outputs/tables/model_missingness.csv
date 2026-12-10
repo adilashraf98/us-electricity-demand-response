@@ -1,0 +1,94 @@
+variable,missing,model
+adoption_pct_total,0,Pooled price only
+price_cents_total,0,Pooled price only
+adoption_pct_total,22,Pooled adjusted
+price_cents_total,0,Pooled adjusted
+sales_share_pct_industrial,0,Pooled adjusted
+sales_share_pct_commercial,0,Pooled adjusted
+log_mwh_per_account,0,Pooled adjusted
+adoption_pct_total,22,State fixed effects
+price_cents_total,0,State fixed effects
+sales_share_pct_industrial,0,State fixed effects
+sales_share_pct_commercial,0,State fixed effects
+log_mwh_per_account,0,State fixed effects
+adoption_pct_total,22,Two-way fixed effects
+price_cents_total,0,Two-way fixed effects
+sales_share_pct_industrial,0,Two-way fixed effects
+sales_share_pct_commercial,0,Two-way fixed effects
+log_mwh_per_account,0,Two-way fixed effects
+adoption_pct_total,33,Full window 2013–25
+price_cents_total,0,Full window 2013–25
+sales_share_pct_industrial,0,Full window 2013–25
+sales_share_pct_commercial,0,Full window 2013–25
+log_mwh_per_account,0,Full window 2013–25
+adoption_pct_total,29,Legacy window 2013–23
+price_cents_total,0,Legacy window 2013–23
+sales_share_pct_industrial,0,Legacy window 2013–23
+sales_share_pct_commercial,0,Legacy window 2013–23
+log_mwh_per_account,0,Legacy window 2013–23
+adoption_pct_total,9,Pre-2020 BA era
+price_cents_total,0,Pre-2020 BA era
+sales_share_pct_industrial,0,Pre-2020 BA era
+sales_share_pct_commercial,0,Pre-2020 BA era
+log_mwh_per_account,0,Pre-2020 BA era
+adoption_pct_total,13,2020 onward
+price_cents_total,0,2020 onward
+sales_share_pct_industrial,0,2020 onward
+sales_share_pct_commercial,0,2020 onward
+log_mwh_per_account,0,2020 onward
+adoption_pct_total,16,2017–22 before energy reclassification
+price_cents_total,0,2017–22 before energy reclassification
+sales_share_pct_industrial,0,2017–22 before energy reclassification
+sales_share_pct_commercial,0,2017–22 before energy reclassification
+log_mwh_per_account,0,2017–22 before energy reclassification
+adoption_pct_total,0,Balanced complete cases
+price_cents_total,0,Balanced complete cases
+sales_share_pct_industrial,0,Balanced complete cases
+sales_share_pct_commercial,0,Balanced complete cases
+log_mwh_per_account,0,Balanced complete cases
+adoption_pct_total,22,Customer-weighted
+price_cents_total,0,Customer-weighted
+sales_share_pct_industrial,0,Customer-weighted
+sales_share_pct_commercial,0,Customer-weighted
+log_mwh_per_account,0,Customer-weighted
+accounts_total,0,Customer-weighted
+adoption_pct_total,22,Exclude largest enrollment state
+price_cents_total,0,Exclude largest enrollment state
+sales_share_pct_industrial,0,Exclude largest enrollment state
+sales_share_pct_commercial,0,Exclude largest enrollment state
+log_mwh_per_account,0,Exclude largest enrollment state
+adoption_pct_total,22,Exclude highest adoption state
+price_cents_total,0,Exclude highest adoption state
+sales_share_pct_industrial,0,Exclude highest adoption state
+sales_share_pct_commercial,0,Exclude highest adoption state
+log_mwh_per_account,0,Exclude highest adoption state
+adoption_pct_total,22,Trim top 1% of adoption
+price_cents_total,0,Trim top 1% of adoption
+sales_share_pct_industrial,0,Trim top 1% of adoption
+sales_share_pct_commercial,0,Trim top 1% of adoption
+log_mwh_per_account,0,Trim top 1% of adoption
+adoption_pct_total,0,No filing equals zero scenario
+price_cents_total,0,No filing equals zero scenario
+sales_share_pct_industrial,0,No filing equals zero scenario
+sales_share_pct_commercial,0,No filing equals zero scenario
+log_mwh_per_account,0,No filing equals zero scenario
+asinh_adoption,22,Inverse hyperbolic sine
+price_cents_total,0,Inverse hyperbolic sine
+sales_share_pct_industrial,0,Inverse hyperbolic sine
+sales_share_pct_commercial,0,Inverse hyperbolic sine
+log_mwh_per_account,0,Inverse hyperbolic sine
+adoption_pct_residential,28,Residential adoption
+price_cents_residential,0,Residential adoption
+sales_share_pct_industrial,0,Residential adoption
+sales_share_pct_commercial,0,Residential adoption
+log_mwh_per_account,0,Residential adoption
+potential_kw_per_account,22,Potential kW per account
+price_cents_total,0,Potential kW per account
+sales_share_pct_industrial,0,Potential kW per account
+sales_share_pct_commercial,0,Potential kW per account
+log_mwh_per_account,0,Potential kW per account
+adoption_pct_total,22,One-year lagged price
+lag_price,50,One-year lagged price
+sales_share_pct_industrial,0,One-year lagged price
+sales_share_pct_commercial,0,One-year lagged price
+log_mwh_per_account,0,One-year lagged price
