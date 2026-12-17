@@ -3,77 +3,89 @@ from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
-from reportlab.lib.colors import HexColor
-from reportlab.lib.enums import TA_LEFT
+from io import BytesIO
+import os
+from PIL import Image as Bitmap
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 HERE = Path(__file__).resolve().parent
-INK = HexColor("#142639")
-MUTED = HexColor("#54697a")
-TEAL = HexColor("#147d76")
-PALE = HexColor("#e7f0f1")
+FONT_DIR = Path(os.environ.get("TNR_FONT_DIR", "C:/Windows/Fonts"))
+for suffix, face in zip(("", "bd", "i", "bi"), ("TNR", "Bold", "Italic", "BoldItalic")):
+    pdfmetrics.registerFont(TTFont(face, str(FONT_DIR / f"times{suffix}.ttf")))
+pdfmetrics.registerFontFamily("TNR", normal="TNR", bold="Bold", italic="Italic", boldItalic="BoldItalic")
+
+
+def style(name, font="TNR", **kwargs):
+    return ParagraphStyle(name, fontName=font, fontSize=12, leading=kwargs.pop("leading", 18),
+                          allowOrphans=False, allowWidows=False, **kwargs)
+
+
 STYLES = {
-    "title": ParagraphStyle("title", fontName="Times-Bold", fontSize=32, leading=35, textColor=INK, spaceAfter=16),
-    "h2": ParagraphStyle("h2", fontName="Times-Bold", fontSize=20, leading=23, textColor=INK, spaceBefore=12, spaceAfter=12),
-    "h3": ParagraphStyle("h3", fontName="Helvetica-Bold", fontSize=11.5, leading=15, textColor=TEAL, spaceBefore=11, spaceAfter=5),
-    "body": ParagraphStyle("body", fontName="Times-Roman", fontSize=11.5, leading=16, textColor=INK, spaceAfter=10, alignment=TA_LEFT),
-    "caption": ParagraphStyle("caption", fontName="Helvetica", fontSize=8.5, leading=11, textColor=MUTED, spaceAfter=6),
-    "table": ParagraphStyle("table", fontName="Helvetica", fontSize=8.2, leading=10.8, textColor=INK),
+    "title": style("title", "Bold", alignment=TA_CENTER, spaceAfter=10),
+    "h2": style("section", "Bold", spaceBefore=10, spaceAfter=6, keepWithNext=True),
+    "h3": style("subsection", "Bold", spaceBefore=8, spaceAfter=5, keepWithNext=True),
+    "body": style("body", spaceAfter=8),
+    "table": style("cell", leading=14),
+    "entry": style("entry", leftIndent=36, firstLineIndent=-36, leading=24),
 }
 
 
 def inline(text):
-    safe = escape(text).replace("–", "-").replace("—", " - ").replace("−", "-")
+    safe = escape(text)
     safe = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", safe)
-    safe = re.sub(r"`([^`]+)`", r"<font name='Courier'>\1</font>", safe)
-    return re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)", r'<link href="\2" color="#147d76">\1</link>', safe)
+    safe = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", safe)
+    return re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)", r'<link href="\2">\1</link>', safe)
 
 
 def build():
     document = SimpleDocTemplate(str(HERE / "working_paper.pdf"), pagesize=(612, 792), topMargin=72,
-                                 bottomMargin=62, leftMargin=65, rightMargin=65,
+                                 bottomMargin=62, leftMargin=72, rightMargin=72,
                                  title="U.S. electricity demand response, 2013–2025")
     blocks = []
+    references = False
     source = (HERE / "working_paper.md").read_text(encoding="utf-8")
     for block in source.split("\n\n"):
         block = block.strip()
         if not block:
             continue
         elif block == "---":
-            blocks.append(PageBreak())
+            continue
         elif block.startswith("#"):
+            references = block == "### Works Cited"
+            if references or block == "## Technical appendix":
+                blocks.append(PageBreak())
             hashes, title = block.split(" ", 1)
             blocks.append(Paragraph(inline(title), STYLES[{"#": "title", "##": "h2", "###": "h3"}[hashes]]))
         elif block.startswith("!["):
             name = block.split("(", 1)[1].split(")", 1)[0]
             image_path = HERE / name
-            graphic = Image(str(image_path), width=460, height=285, kind="proportional")
+            buffer = BytesIO()
+            with Bitmap.open(image_path) as figure:
+                figure.convert("L").save(buffer, format="PNG")
+            buffer.seek(0)
+            graphic = Image(buffer, width=456, height=285, kind="proportional")
             blocks.extend([Spacer(1, 6), graphic, Spacer(1, 5)])
         elif block.startswith("|"):
             rows = [line.strip("|").split("|") for line in block.splitlines() if not re.fullmatch(r"[\s|:\-]+", line)]
-            widths = [155] + [327 / (len(rows[0]) - 1)] * (len(rows[0]) - 1)
+            widths = [149, 90, 112, 45, 60] if len(rows[0]) == 5 else [180, 94, 120, 62]
             cells = [[Paragraph(inline(text.strip()), STYLES["table"]) for text in line] for line in rows]
-            table = Table(cells, colWidths=widths, hAlign="LEFT")
-            table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0), PALE),
-                                       ("ROWBACKGROUNDS",(0,1),(-1,-1), ["white","#f5f8f9"]),
-                                       ("LINEBELOW",(0,0),(-1,0),.5,TEAL),
+            table = Table(cells, repeatRows=1, colWidths=widths, hAlign="LEFT")
+            table.setStyle(TableStyle([("LINEABOVE",(0,0),(-1,0),.7,"black"),
+                                       ("LINEBELOW",(0,0),(-1,0),.5,"black"),
+                                       ("LINEBELOW",(0,-1),(-1,-1),.7,"black"),
                                        ("TOPPADDING",(0,0),(-1,-1),6), ("BOTTOMPADDING",(0,0),(-1,-1),6),
                                        ("VALIGN",(0,0),(-1,-1),"TOP")]))
             blocks.extend([table, Spacer(1, 12)])
         else:
-            blocks.append(Paragraph(inline(block).replace("\n", "<br/>"), STYLES["body"]))
+            blocks.append(Paragraph(inline(block).replace("\n", "<br/>"), STYLES["entry" if references else "body"]))
 
     def page(canvas, doc):
-        canvas.setStrokeColor(TEAL)
-        canvas.setLineWidth(.8)
-        canvas.line(65, 742, 547, 742)
-        canvas.line(65, 48, 547, 48)
-        canvas.setFillColor(MUTED)
-        canvas.setFont("Helvetica", 8)
-        canvas.drawString(65, 751, "ELECTRICITY DEMAND FLEXIBILITY  /  WORKING PAPER")
-        canvas.drawString(65, 35, "FORM EIA-861  /  DECEMBER 2026")
-        canvas.drawRightString(547, 35, f"{doc.page:02d}")
+        canvas.setFont("TNR", 12)
+        canvas.drawRightString(540, 36, str(doc.page))
 
     document.build(blocks, onFirstPage=page, onLaterPages=page)
 

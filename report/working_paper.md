@@ -18,17 +18,17 @@ This study asks how reported enrollment changed between 2013 and 2025, where enr
 
 ### Institutional background
 
-The EIA-861 long form collects demand response enrollment, energy savings, potential and actual peak demand savings, and costs. Responses can be split by customer sector and balancing authority. Dynamic pricing appears on a separate schedule. FERC's annual assessment describes retail demand response alongside wholesale programs and advanced metering. Retail and wholesale figures are measured on different reporting bases, and a participant may be represented in more than one program or administrative source. [FERC staff assessment](https://www.ferc.gov/power-sales-and-markets/demand-response/reports-demand-response-and-advanced-metering)
+The EIA-861 long form collects demand response enrollment, energy savings, potential and actual peak demand savings, and costs. Responses can be split by customer sector and balancing authority. Dynamic pricing appears on a separate schedule. The Federal Energy Regulatory Commission’s annual assessment describes retail demand response alongside wholesale programs and advanced metering. Retail and wholesale figures are measured on different reporting bases, and a participant may be represented in more than one program or administrative source.
 
-By construction, potential savings represent the available reduction at a respondent's annual system peak if the available response were called. Actual savings record the achieved reduction at that peak. An annual ratio therefore incorporates dispatch decisions, event timing and reporting choices. A summed MW total can describe reporting scale across firms, while resource adequacy requires coincident availability and delivery. [EIA Form 861 instructions, Schedule 6B](https://www.reginfo.gov/public/do/DownloadDocument?objectID=126696901#page=16)
+By construction, potential savings represent the available reduction at a respondent's annual system peak if the available response were called. Actual savings record the achieved reduction at that peak (*Form EIA-861 Instructions* 16). An annual ratio therefore incorporates dispatch decisions, event timing and reporting choices. A summed MW total can describe reporting scale across firms, while resource adequacy requires coincident availability and delivery.
 
 ---
 
 ## 2. Literature and hypotheses
 
-Fowlie and coauthors' randomized electricity pricing experiment shows that enrollment defaults can materially shift participation. This makes program design a plausible driver of state differences. State fixed effects absorb stable differences in regulatory and program arrangements. Changes in those arrangements remain a source of confounding. [Fowlie et al., NBER Working Paper 23553](https://www.nber.org/papers/w23553)
+In a randomized electricity pricing experiment, Fowlie et al. show that enrollment defaults can materially shift participation. This makes program design a plausible driver of state differences. State fixed effects absorb stable differences in regulatory and program arrangements. Changes in those arrangements remain a source of confounding.
 
-Ito finds that households can respond to average electricity prices under nonlinear tariffs in a specific institutional setting. The price used here is aggregate revenue per unit of retail sales. It measures a broad price environment and incorporates energy and delivery charges. It gives no direct information about the payment offered for responding to a particular event. [Ito (2014)](https://www.aeaweb.org/articles?id=10.1257/aer.104.2.537)
+Ito finds that households can respond to average electricity prices under nonlinear tariffs in a specific institutional setting (537). The price used here is aggregate revenue per unit of retail sales. It measures a broad price environment and incorporates energy and delivery charges. It gives no direct information about the payment offered for responding to a particular event.
 
 ### Economic mechanisms
 
@@ -42,7 +42,7 @@ Incentives can influence willingness to enroll. Utilities choose incentive sched
 
 ## 3. Data construction and validation
 
-The source is the final Form EIA-861 annual respondent archive for each year from 2013 through 2025. The original project export contained 462 rows. Of these, 450 belonged to the 50 states over 2015–2023. Nine DC rows, two CN codes and one literal NAN key accounted for the remaining rows. The 2013 and 2014 workbooks supplied DR and sales as .xls, and the operational sheets used a different retail-sales header. The pipeline parses both workbook formats and validates semantic headers at ingestion.
+The source is the final Form EIA-861 annual respondent archive for each year from 2013 through 2025 (*Annual Electric Power Industry Report*). The original project export contained 462 rows. Of these, 450 belonged to the 50 states over 2015–2023. Nine DC rows, two CN codes and one literal NAN key accounted for the remaining rows. The 2013 and 2014 workbooks supplied DR and sales as .xls, and the operational sheets used a different retail-sales header. The pipeline parses both workbook formats and validates semantic headers at ingestion.
 
 The rebuilt state panel contains all 650 distinct state-year keys. It links DR and retail schedules one-to-one after aggregating respondent records. All state-years have a positive retail denominator. Thirty-two have no DR record and one has a filing with blank total enrollment, producing 617 usable enrollment rates. Two of the 617 are reported zeros. A state-year with no filing carries a missing enrollment value throughout the main analysis. Contributor counts help flag state totals assembled from incomplete reporting.
 
@@ -74,7 +74,7 @@ Twenty-two states reached five enrollments per 100 accounts by 2016. Their mean 
 
 ![Actual and potential peak reduction](../outputs/figures/02_peak_savings.png)
 
-Residential programs contributed 11.45 million reported enrollments in 2025, about 97.8 percent of the total. Commercial programs recorded roughly 209,000 and industrial programs 46,000. The EIA aggregate peak table shows the industrial sector supplied more than 5.7 GW of actual reduction in 2025. The comparison highlights that the number of participants and load reduction reflect different margins. [EPA Table 10.3](https://www.eia.gov/electricity/annual/html/epa_10_03.html)
+Residential programs contributed 11.45 million reported enrollments in 2025, about 97.8 percent of the total. Commercial programs recorded roughly 209,000 and industrial programs 46,000. The EIA aggregate peak table shows the industrial sector supplied more than 5.7 GW of actual reduction in 2025 (*Electric Power Annual*, table 10.3). The comparison highlights that the number of participants and load reduction reflect different margins.
 
 Reported actual peak savings reached 13.40 GW in the 50-state 2025 sum, against 31.80 GW of potential, a quotient near 42 percent. The ratio rises to 50 percent using only respondent records with positive potential and observed actual savings. Seven state-years have actual totals above potential, including New Hampshire in five years. The audit retains those observations. These differences motivate closer scrutiny of program definitions and dispatch conditions.
 
@@ -137,23 +137,25 @@ The data lack a comprehensive eligibility denominator, consistently timed capaci
 
 ## 9. Policy implications and conclusion
 
-Enrollment gives planners a count of reported program reach. The strong residential share, combined with substantial industrial MW, shows why planners need sector-level participation and load measures. A virtual power plant developer may use account penetration to benchmark recruitment while a utility planning for a summer peak needs performance by location, availability window and dispatch conditions. The federal commercial liftoff report identifies aggregation as a path to scaling flexible demand. Program registries, event-level performance logs and consistent measurement rules would help connect that opportunity to accredited capacity. [U.S. Department of Energy, 2025 VPP update](https://www.energy.gov/technologycommercialization/articles/us-department-energy-releases-new-reports-highlighting)
+Enrollment gives planners a count of reported program reach. The strong residential share, combined with substantial industrial MW, shows why planners need sector-level participation and load measures. A virtual power plant developer may use account penetration to benchmark recruitment while a utility planning for a summer peak needs performance by location, availability window and dispatch conditions. The U.S. Department of Energy’s *Pathways to Commercial Liftoff* identifies aggregation as a path to scaling flexible demand. Program registries, event-level performance logs and consistent measurement rules would help connect that opportunity to accredited capacity.
 
 The principal data contribution is a reproducible 2013–2025 panel with retail denominators validated against agency totals. The descriptive results indicate that reported enrollment grew and became less concentrated among the five largest state totals. The regression evidence varies with the estimand and offers limited guidance about which changes in retail prices would increase adoption. Collection of program eligibility, event timing and local market controls would permit sharper comparisons.
 
-### References
+### Works Cited
 
-Energy Information Administration. Annual Electric Power Industry Report, final Form EIA-861 respondent archives, 2013–2025. [Data and survey descriptions](https://www.eia.gov/electricity/data/eia861/).
+Federal Energy Regulatory Commission. “[Reports on Demand Response and Advanced Metering](https://www.ferc.gov/power-sales-and-markets/demand-response/reports-demand-response-and-advanced-metering).” *Federal Energy Regulatory Commission*. FERC, n.d. Web. 17 Dec. 2026.
 
-Energy Information Administration. Electric Power Annual, Tables 1.2, 10.3 and historical 10.8. [Current totals](https://www.eia.gov/electricity/annual/html/epa_01_02.html) · [Historical totals](https://www.eia.gov/electricity/annual/html/epa_10_08.html).
+Fowlie, Meredith, et al. *[Default Effects and Follow-On Behavior: Evidence from an Electricity Pricing Program](https://www.nber.org/papers/w23553)*. Cambridge: National Bureau of Economic Research, 2017. NBER Working Paper 23553. Web. 17 Dec. 2026.
 
-FERC staff. Assessment of Demand Response and Advanced Metering. [Report series](https://www.ferc.gov/power-sales-and-markets/demand-response/reports-demand-response-and-advanced-metering).
+Ito, Koichiro. “[Do Consumers Respond to Marginal or Average Price? Evidence from Nonlinear Electricity Pricing](https://www.aeaweb.org/articles?id=10.1257/aer.104.2.537).” *American Economic Review* 104.2 (2014): 537–63. Web. 17 Dec. 2026.
 
-Fowlie, M., Wolfram, C., Spurlock, C. A., Todd, A., Baylis, P., and Cappers, P. 2017. Default Effects and Follow-On Behavior. [NBER Working Paper 23553](https://www.nber.org/papers/w23553).
+United States. Department of Energy. *[Pathways to Commercial Liftoff: Virtual Power Plants 2025 Update](https://www.energy.gov/technologycommercialization/articles/us-department-energy-releases-new-reports-highlighting)*. Washington: Dept. of Energy, 2025. Web. 17 Dec. 2026.
 
-Ito, K. 2014. Do Consumers Respond to Marginal or Average Price? American Economic Review 104(2), 537–563. [Journal article](https://www.aeaweb.org/articles?id=10.1257/aer.104.2.537).
+United States. Energy Information Administration. *[Annual Electric Power Industry Report, Form EIA-861](https://www.eia.gov/electricity/data/eia861/)*. Respondent files, 2013–2025. Washington: EIA, n.d. Web. 17 Dec. 2026.
 
-U.S. Department of Energy. 2025. Pathways to Commercial Liftoff: Virtual Power Plants Update. [Release](https://www.energy.gov/technologycommercialization/articles/us-department-energy-releases-new-reports-highlighting).
+---. *Electric Power Annual*. Tables [1.2](https://www.eia.gov/electricity/annual/html/epa_01_02.html), [10.3](https://www.eia.gov/electricity/annual/html/epa_10_03.html), and [10.8](https://www.eia.gov/electricity/annual/html/epa_10_08.html). Washington: EIA, n.d. Web. 17 Dec. 2026.
+
+---. *[Form EIA-861 Instructions](https://www.reginfo.gov/public/do/DownloadDocument?objectID=126696901#page=16)*. Schedule 6B. Washington: EIA, n.d. Web. 17 Dec. 2026.
 
 ---
 

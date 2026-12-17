@@ -30,6 +30,8 @@ python -m unittest discover -s tests -v
 python report/render_report.py
 ```
 
+The PDF renderer uses Times New Roman. On systems without `C:/Windows/Fonts`, set `TNR_FONT_DIR` to a directory containing `times.ttf`, `timesbd.ttf`, `timesi.ttf`, and `timesbi.ttf`.
+
 To use a verified local cache, run `python run_pipeline.py --offline`. To point to the archives in a different directory, add `--raw-dir path/to/archives`. The archive-dependent test skips when its fixtures are unavailable in the default cache. The pipeline rejects changed archives, unexpected column layouts, conflicting filing keys and benchmark misses. The report source contains the narrative and verified figures for this research vintage.
 
 The GitHub workflow runs the tests on pull requests. Its manual run also downloads the pinned archives, rebuilds the analysis, and renders the working paper.
