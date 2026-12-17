@@ -1,0 +1,74 @@
+model,term,coefficient,cluster_se,ci_low,ci_high,p_value,observations,state_clusters,r_squared,outcome,effects,weight
+Pooled price only,price_cents_total,-0.1245052221,0.1115031858,-0.3486974031,0.09968695896,0.2697208954,428,49,0.00330298745,adoption_pct_total,none,none
+Pooled adjusted,price_cents_total,-0.1764419182,0.2917676377,-0.7630800718,0.4101962354,0.548203729,428,49,0.0782456156,adoption_pct_total,none,none
+Pooled adjusted,sales_share_pct_industrial,-0.3608831472,0.2874363488,-0.9388126608,0.2170463663,0.2153663949,428,49,0.0782456156,adoption_pct_total,none,none
+Pooled adjusted,sales_share_pct_commercial,-0.08511881465,0.2588893369,-0.6056507138,0.4354130845,0.7437487368,428,49,0.0782456156,adoption_pct_total,none,none
+Pooled adjusted,log_mwh_per_account,4.382091366,6.730517569,-9.150521194,17.91470393,0.5181011207,428,49,0.0782456156,adoption_pct_total,none,none
+State fixed effects,price_cents_total,-0.1996302358,0.1942356804,-0.5901672461,0.1909067744,0.3092080162,428,49,0.9008143981,adoption_pct_total,state,none
+State fixed effects,sales_share_pct_industrial,0.1954463166,0.2331587368,-0.2733507437,0.6642433768,0.4060428535,428,49,0.9008143981,adoption_pct_total,state,none
+State fixed effects,sales_share_pct_commercial,0.2228272875,0.2107375513,-0.2008889579,0.6465435329,0.295635939,428,49,0.9008143981,adoption_pct_total,state,none
+State fixed effects,log_mwh_per_account,-11.94253884,7.556788476,-27.1364804,3.251402728,0.1205895972,428,49,0.9008143981,adoption_pct_total,state,none
+Two-way fixed effects,price_cents_total,-0.4758336411,0.2830562165,-1.044956308,0.09328902627,0.09924861739,428,49,0.9029012089,adoption_pct_total,state+year,none
+Two-way fixed effects,sales_share_pct_industrial,0.2892104073,0.2908825717,-0.2956482017,0.8740690163,0.3250863843,428,49,0.9029012089,adoption_pct_total,state+year,none
+Two-way fixed effects,sales_share_pct_commercial,0.2844071553,0.275861115,-0.2702487908,0.8390631014,0.3077174701,428,49,0.9029012089,adoption_pct_total,state+year,none
+Two-way fixed effects,log_mwh_per_account,-14.63669301,9.176687397,-33.08765965,3.814273632,0.117279295,428,49,0.9029012089,adoption_pct_total,state+year,none
+Full window 2013–25,price_cents_total,-0.4660736873,0.2884548766,-1.046051088,0.1139037136,0.1127010352,617,49,0.8838587178,adoption_pct_total,state+year,none
+Full window 2013–25,sales_share_pct_industrial,0.3007269966,0.2769484179,-0.2561151186,0.8575691118,0.2829646235,617,49,0.8838587178,adoption_pct_total,state+year,none
+Full window 2013–25,sales_share_pct_commercial,0.2951504513,0.2951842046,-0.2983571705,0.888658073,0.3223799873,617,49,0.8838587178,adoption_pct_total,state+year,none
+Full window 2013–25,log_mwh_per_account,-15.91903302,9.175765946,-34.36814696,2.530080917,0.08917621068,617,49,0.8838587178,adoption_pct_total,state+year,none
+Legacy window 2013–23,price_cents_total,-0.4067671903,0.3071404231,-1.0243144,0.2107800198,0.1916522057,521,49,0.9159173813,adoption_pct_total,state+year,none
+Legacy window 2013–23,sales_share_pct_industrial,0.1593696868,0.2228869164,-0.2887744943,0.607513868,0.478057192,521,49,0.9159173813,adoption_pct_total,state+year,none
+Legacy window 2013–23,sales_share_pct_commercial,0.07273633112,0.2310568479,-0.3918345983,0.5373072606,0.7542791001,521,49,0.9159173813,adoption_pct_total,state+year,none
+Legacy window 2013–23,log_mwh_per_account,-11.14123883,10.8055948,-32.86734331,10.58486566,0.3076791556,521,49,0.9159173813,adoption_pct_total,state+year,none
+Pre-2020 BA era,price_cents_total,-0.5479079039,0.8617676151,-2.282556144,1.186740336,0.5280604507,141,47,0.9804467823,adoption_pct_total,state+year,none
+Pre-2020 BA era,sales_share_pct_industrial,0.07944630843,0.4352230516,-0.7966122566,0.9555048735,0.8559598435,141,47,0.9804467823,adoption_pct_total,state+year,none
+Pre-2020 BA era,sales_share_pct_commercial,-0.3775989017,0.599557932,-1.584446424,0.829248621,0.5319443263,141,47,0.9804467823,adoption_pct_total,state+year,none
+Pre-2020 BA era,log_mwh_per_account,-8.679656677,13.18135943,-35.21235706,17.85304371,0.5135124482,141,47,0.9804467823,adoption_pct_total,state+year,none
+2020 onward,price_cents_total,-0.5872874202,0.3218173592,-1.234344588,0.05976974779,0.07424121245,287,49,0.9004127747,adoption_pct_total,state+year,none
+2020 onward,sales_share_pct_industrial,0.3798020791,0.5078878781,-0.6413749415,1.4009791,0.458224811,287,49,0.9004127747,adoption_pct_total,state+year,none
+2020 onward,sales_share_pct_commercial,0.4684250144,0.4384151316,-0.4130676875,1.349917716,0.2906612536,287,49,0.9004127747,adoption_pct_total,state+year,none
+2020 onward,log_mwh_per_account,-25.57232368,13.92296902,-53.56632913,2.421681759,0.0724504598,287,49,0.9004127747,adoption_pct_total,state+year,none
+2017–22 before energy reclassification,price_cents_total,-0.3653620163,0.3851326068,-1.139723022,0.4089989892,0.3475427887,284,49,0.9618085363,adoption_pct_total,state+year,none
+2017–22 before energy reclassification,sales_share_pct_industrial,0.2151202938,0.2573698841,-0.3023565407,0.7325971283,0.4073859463,284,49,0.9618085363,adoption_pct_total,state+year,none
+2017–22 before energy reclassification,sales_share_pct_commercial,-0.1223008562,0.2812164586,-0.6877244423,0.4431227299,0.6655846008,284,49,0.9618085363,adoption_pct_total,state+year,none
+2017–22 before energy reclassification,log_mwh_per_account,-1.890356023,7.727173104,-17.42687884,13.6461668,0.807779946,284,49,0.9618085363,adoption_pct_total,state+year,none
+Balanced complete cases,price_cents_total,-0.4576130708,0.2849253125,-1.031842307,0.1166161651,0.115410173,405,45,0.9078314006,adoption_pct_total,state+year,none
+Balanced complete cases,sales_share_pct_industrial,0.3919081714,0.2756613022,-0.1636506785,0.9474670214,0.1621626973,405,45,0.9078314006,adoption_pct_total,state+year,none
+Balanced complete cases,sales_share_pct_commercial,0.3103283559,0.2834865512,-0.2610012472,0.881657959,0.2796112483,405,45,0.9078314006,adoption_pct_total,state+year,none
+Balanced complete cases,log_mwh_per_account,-14.96339589,9.681797139,-34.47577591,4.548984125,0.1293837965,405,45,0.9078314006,adoption_pct_total,state+year,none
+Customer-weighted,price_cents_total,-1.083324085,0.2596509485,-1.605387307,-0.5612608631,0.0001258446227,428,49,0.8783955912,adoption_pct_total,state+year,accounts_total
+Customer-weighted,sales_share_pct_industrial,0.1220618307,0.2851601949,-0.4512911687,0.6954148301,0.6705317952,428,49,0.8783955912,adoption_pct_total,state+year,accounts_total
+Customer-weighted,sales_share_pct_commercial,0.1579243909,0.213340475,-0.2710253835,0.5868741652,0.4627564522,428,49,0.8783955912,adoption_pct_total,state+year,accounts_total
+Customer-weighted,log_mwh_per_account,-25.33904544,12.52688082,-50.52602741,-0.1520634649,0.04868636173,428,49,0.8783955912,adoption_pct_total,state+year,accounts_total
+Exclude largest enrollment state,price_cents_total,-0.370847538,0.2528673072,-0.8795509444,0.1378558684,0.1491526286,419,48,0.8821750311,adoption_pct_total,state+year,none
+Exclude largest enrollment state,sales_share_pct_industrial,0.2931232435,0.2892704881,-0.2888139168,0.8750604037,0.3160962155,419,48,0.8821750311,adoption_pct_total,state+year,none
+Exclude largest enrollment state,sales_share_pct_commercial,0.2762920988,0.2772262721,-0.2814152243,0.8339994218,0.3240476076,419,48,0.8821750311,adoption_pct_total,state+year,none
+Exclude largest enrollment state,log_mwh_per_account,-12.09319012,8.636930877,-29.46845388,5.282073642,0.1680287497,419,48,0.8821750311,adoption_pct_total,state+year,none
+Exclude highest adoption state,price_cents_total,-0.5061497377,0.2825166692,-1.074499967,0.06220049146,0.07964084304,419,48,0.8903114231,adoption_pct_total,state+year,none
+Exclude highest adoption state,sales_share_pct_industrial,0.1035072738,0.214922979,-0.3288619904,0.535876538,0.6323238284,419,48,0.8903114231,adoption_pct_total,state+year,none
+Exclude highest adoption state,sales_share_pct_commercial,0.1204160175,0.2112301982,-0.3045243298,0.5453563649,0.5713453303,419,48,0.8903114231,adoption_pct_total,state+year,none
+Exclude highest adoption state,log_mwh_per_account,-14.94419596,9.371450421,-33.79712245,3.908730521,0.1174936093,419,48,0.8903114231,adoption_pct_total,state+year,none
+Trim top 1% of adoption,price_cents_total,-0.452186181,0.2642176965,-0.9834314652,0.0790591032,0.09346003157,423,49,0.8863471221,adoption_pct_total,state+year,none
+Trim top 1% of adoption,sales_share_pct_industrial,0.1174202329,0.2280632604,-0.3411316855,0.5759721512,0.6090149947,423,49,0.8863471221,adoption_pct_total,state+year,none
+Trim top 1% of adoption,sales_share_pct_commercial,0.1399341079,0.2251402783,-0.312740761,0.5926089767,0.5371840721,423,49,0.8863471221,adoption_pct_total,state+year,none
+Trim top 1% of adoption,log_mwh_per_account,-10.29288501,8.857049287,-28.10117615,7.515406139,0.250935705,423,49,0.8863471221,adoption_pct_total,state+year,none
+No filing equals zero scenario,price_cents_total,-0.4452629598,0.2519986465,-0.9516731995,0.06114727993,0.08346857526,450,50,0.903121927,adoption_pct_total,state+year,none
+No filing equals zero scenario,sales_share_pct_industrial,0.1945518035,0.3104003689,-0.4292210914,0.8183246984,0.533714938,450,50,0.903121927,adoption_pct_total,state+year,none
+No filing equals zero scenario,sales_share_pct_commercial,0.2268516359,0.2740739642,-0.3239206157,0.7776238876,0.4118522599,450,50,0.903121927,adoption_pct_total,state+year,none
+No filing equals zero scenario,log_mwh_per_account,-14.24729369,8.955840304,-32.24472859,3.750141215,0.1180777886,450,50,0.903121927,adoption_pct_total,state+year,none
+Inverse hyperbolic sine,price_cents_total,-0.02202671853,0.03906844936,-0.1005791007,0.05652566367,0.5755163371,428,49,0.8803499015,asinh_adoption,state+year,none
+Inverse hyperbolic sine,sales_share_pct_industrial,-0.003851455917,0.0536907741,-0.1118039925,0.1041010806,0.9431116336,428,49,0.8803499015,asinh_adoption,state+year,none
+Inverse hyperbolic sine,sales_share_pct_commercial,0.00184400725,0.05354919988,-0.1058238753,0.1095118898,0.972672475,428,49,0.8803499015,asinh_adoption,state+year,none
+Inverse hyperbolic sine,log_mwh_per_account,-0.400164518,0.8092967184,-2.027364629,1.227035593,0.6232371912,428,49,0.8803499015,asinh_adoption,state+year,none
+Residential adoption,price_cents_residential,-0.3174910117,0.19036172,-0.7002389025,0.06525687904,0.1018614005,422,49,0.9022189298,adoption_pct_residential,state+year,none
+Residential adoption,sales_share_pct_industrial,0.4314638293,0.300917226,-0.1735708044,1.036498463,0.1581036399,422,49,0.9022189298,adoption_pct_residential,state+year,none
+Residential adoption,sales_share_pct_commercial,0.4252789228,0.2895938574,-0.1569885526,1.007546398,0.1484821241,422,49,0.9022189298,adoption_pct_residential,state+year,none
+Residential adoption,log_mwh_per_account,-17.43513556,10.27147382,-38.08731783,3.217046707,0.09609051857,422,49,0.9022189298,adoption_pct_residential,state+year,none
+Potential kW per account,price_cents_total,0.002822458219,0.003298406779,-0.003809433095,0.009454349533,0.3964132654,428,49,0.9500001414,potential_kw_per_account,state+year,none
+Potential kW per account,sales_share_pct_industrial,0.00236066488,0.006257264015,-0.01022040764,0.0149417374,0.7076374635,428,49,0.9500001414,potential_kw_per_account,state+year,none
+Potential kW per account,sales_share_pct_commercial,0.002573682604,0.004761021904,-0.006998993519,0.01214635873,0.5913012864,428,49,0.9500001414,potential_kw_per_account,state+year,none
+Potential kW per account,log_mwh_per_account,-0.1666541929,0.1473787968,-0.4629791242,0.1296707384,0.2637627743,428,49,0.9500001414,potential_kw_per_account,state+year,none
+One-year lagged price,lag_price,-0.4064960225,0.2589212441,-0.9270920754,0.1141000304,0.1229937715,381,49,0.9030677774,adoption_pct_total,state+year,none
+One-year lagged price,sales_share_pct_industrial,0.2615135063,0.2829024581,-0.3073000089,0.8303270215,0.3599049065,381,49,0.9030677774,adoption_pct_total,state+year,none
+One-year lagged price,sales_share_pct_commercial,0.2866014532,0.251174063,-0.218417848,0.7916207545,0.2595113109,381,49,0.9030677774,adoption_pct_total,state+year,none
+One-year lagged price,log_mwh_per_account,-14.51010826,9.636480493,-33.88555088,4.865334359,0.1386848708,381,49,0.9030677774,adoption_pct_total,state+year,none
